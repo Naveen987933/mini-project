@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="pbg" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#fffaf3"/><stop offset="100%" stop-color="#fde8d1"/></radialGradient>
+    <radialGradient id="wood" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#c9935b"/><stop offset="100%" stop-color="#8c5828"/></radialGradient>
+    <radialGradient id="crust" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#f5c47a"/><stop offset="78%" stop-color="#d98c36"/><stop offset="100%" stop-color="#a85b18"/></radialGradient>
+    <radialGradient id="cheese" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#fef08a"/><stop offset="65%" stop-color="#facc15"/><stop offset="100%" stop-color="#ea580c"/></radialGradient>
+    <filter id="psh" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#5c2f0c" flood-opacity="0.28"/></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#pbg)"/>
+  <g filter="url(#psh)">
+    <circle cx="300" cy="300" r="228" fill="url(#wood)"/>
+    <path d="M465 445 L535 515 Q555 535 535 555 Q515 575 495 555 L425 485 Z" fill="#a06834"/>
+    <circle cx="300" cy="300" r="198" fill="url(#crust)"/>
+    <circle cx="300" cy="300" r="168" fill="#c2410c"/>
+    <circle cx="300" cy="300" r="158" fill="url(#cheese)"/>
+  </g>
+  <g stroke="#d97706" stroke-width="2.5" opacity="0.45">
+    <line x1="300" y1="142" x2="300" y2="458"/><line x1="142" y1="300" x2="458" y2="300"/>
+    <line x1="188" y1="188" x2="412" y2="412"/><line x1="412" y1="188" x2="188" y2="412"/>
+  </g>
+  <g fill="#dc2626">
+    <circle cx="242" cy="215" r="22"/><circle cx="362" cy="222" r="21"/><circle cx="205" cy="318" r="20"/>
+    <circle cx="390" cy="332" r="22"/><circle cx="268" cy="390" r="21"/><circle cx="308" cy="292" r="20"/>
+  </g>
+  <g fill="#f87171" opacity="0.7">
+    <circle cx="236" cy="209" r="9"/><circle cx="356" cy="216" r="8"/><circle cx="199" cy="312" r="8"/>
+    <circle cx="384" cy="326" r="9"/><circle cx="262" cy="384" r="8"/><circle cx="302" cy="286" r="8"/>
+  </g>
+  <g stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round">
+    <path d="M295 190 Q320 202 315 225"/><path d="M235 280 Q255 268 265 292"/>
+    <path d="M352 280 Q372 290 364 312"/><path d="M322 385 Q342 365 352 388"/>
+    <path d="M210 365 Q232 375 222 396"/>
+  </g>
+  <g fill="#1f2937">
+    <circle cx="272" cy="245" r="10"/><circle cx="348" cy="260" r="9"/><circle cx="232" cy="340" r="10"/>
+    <circle cx="358" cy="365" r="9"/><circle cx="290" cy="350" r="10"/><circle cx="315" cy="245" r="8"/>
+  </g>
+  <g fill="#fde047"><circle cx="272" cy="245" r="4"/><circle cx="348" cy="260" r="3.5"/><circle cx="232" cy="340" r="4"/><circle cx="358" cy="365" r="3.5"/><circle cx="290" cy="350" r="4"/></g>
+  <g fill="#15803d">
+    <ellipse cx="300" cy="295" rx="22" ry="11" transform="rotate(-30 300 295)"/>
+    <ellipse cx="262" cy="200" rx="18" ry="9" transform="rotate(24 262 200)"/>
+    <ellipse cx="378" cy="312" rx="18" ry="9" transform="rotate(-48 378 312)"/>
+    <ellipse cx="288" cy="408" rx="19" ry="9" transform="rotate(14 288 408)"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="jbg" cx="50%" cy="32%" r="75%"><stop offset="0%" stop-color="#fffdf4"/><stop offset="100%" stop-color="#ffedd5"/></radialGradient>
+    <linearGradient id="jtable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dcfce7"/><stop offset="100%" stop-color="#bbf7d0"/></linearGradient>
+    <linearGradient id="juice" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="55%" stop-color="#f97316"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+    <linearGradient id="jglass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="25%" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="85%" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/></linearGradient>
+    <filter id="jsh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#9a3412" flood-opacity="0.22"/></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#jbg)"/>
+  <rect y="390" width="600" height="210" fill="url(#jtable)"/>
+  <rect x="330" y="64" width="14" height="330" rx="7" fill="#16a34a" transform="rotate(14 330 64)"/>
+  <g filter="url(#jsh)">
+    <path d="M210 155 L234 452 C238 470, 362 470, 366 452 L390 155 Z" fill="#fef3c7" opacity="0.45"/>
+    <path d="M216 210 L237 446 C241 462, 359 462, 363 446 L384 210 Z" fill="url(#juice)"/>
+    <ellipse cx="300" cy="210" rx="84" ry="18" fill="#fde047"/>
+    <rect x="250" y="226" width="44" height="44" rx="10" fill="#fff7ed" opacity="0.48" transform="rotate(14 272 248)"/>
+    <rect x="302" y="264" width="42" height="42" rx="10" fill="#fff7ed" opacity="0.42" transform="rotate(-18 323 285)"/>
+    <rect x="260" y="325" width="40" height="40" rx="9" fill="#fff7ed" opacity="0.3" transform="rotate(8 280 345)"/>
+    <path d="M210 155 L234 452 C238 470, 362 470, 366 452 L390 155 Z" fill="url(#jglass)" stroke="#ffffff" stroke-width="4" stroke-opacity="0.8"/>
+    <ellipse cx="300" cy="155" rx="90" ry="19" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.9"/>
+  </g>
+  <g transform="translate(216 155)">
+    <circle cx="0" cy="0" r="46" fill="#ea580c"/><circle cx="0" cy="0" r="39" fill="#fef3c7"/><circle cx="0" cy="0" r="34" fill="#fb923c"/>
+    <g stroke="#fef3c7" stroke-width="3"><line x1="0" y1="-34" x2="0" y2="34"/><line x1="-34" y1="0" x2="34" y2="0"/><line x1="-24" y1="-24" x2="24" y2="24"/><line x1="24" y1="-24" x2="-24" y2="24"/></g>
+  </g>
+  <g transform="translate(302 192)">
+    <path d="M0 0 C-22 -24, -44 -20, -42 -2 C-28 12, -8 8, 0 0 Z" fill="#15803d"/>
+    <path d="M0 0 C18 -26, 40 -24, 42 -6 C28 10, 8 8, 0 0 Z" fill="#22c55e"/>
+  </g>
+  <g filter="url(#jsh)">
+    <circle cx="445" cy="438" r="54" fill="#f97316"/>
+    <circle cx="428" cy="422" r="14" fill="#fdba74" opacity="0.45"/>
+    <path d="M445 384 Q455 362 478 368 Q465 386 445 384 Z" fill="#16a34a"/>
+  </g>
+  <circle cx="255" cy="300" r="5" fill="#ffffff" opacity="0.5"/><circle cx="348" cy="340" r="4" fill="#ffffff" opacity="0.45"/>
+  <circle cx="272" cy="390" r="6" fill="#ffffff" opacity="0.35"/><circle cx="332" cy="402" r="4" fill="#ffffff" opacity="0.4"/>
+</svg>
