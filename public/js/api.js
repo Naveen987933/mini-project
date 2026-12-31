@@ -8,23 +8,18 @@ import {
   updateProfile
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
-// TODO: Replace with your Firebase Console > Project Settings > firebaseConfig values
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_AUTH_DOMAIN",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyAmSWo0OvPcu4wfzUfwGWcydgdwejbF6Rs",
+  authDomain: "smart-cateen-8dbb9.firebaseapp.com",
+  projectId: "smart-cateen-8dbb9",
+  storageBucket: "smart-cateen-8dbb9.firebasestorage.app",
+  messagingSenderId: "627871362168",
+  appId: "1:627871362168:web:2012cfc463bff4459bd18d",
+  measurementId: "G-G9CFW3FTZ3"
 };
 
-let auth = null;
-try {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-} catch (e) {
-  console.warn('Firebase init skipped until config is pasted:', e.message);
-}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
 const TOKEN_KEY = 'smart_canteen_token';
 const USER_KEY = 'smart_canteen_user';
@@ -85,17 +80,10 @@ export async function api(path, { method = 'GET', body = null } = {}) {
   if (cleanPath.includes('/register') && method === 'POST') {
     const { name, email, password } = body || {};
     if (!email || !password) throw new Error('Email and password are required');
-    if (auth && !firebaseConfig.apiKey.startsWith('PASTE_')) {
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
-      if (name) await updateProfile(cred.user, { displayName: name });
-      const token = await cred.user.getIdToken();
-      const user = { id: cred.user.uid, name: name || email.split('@')[0], email, role: 'student' };
-      setToken(token);
-      saveUser(user);
-      return { token, user };
-    }
-    const user = { id: Date.now(), name: name || email.split('@')[0], email, role: 'student' };
-    const token = 'local_' + btoa(email);
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    if (name) await updateProfile(cred.user, { displayName: name });
+    const token = await cred.user.getIdToken();
+    const user = { id: cred.user.uid, name: name || email.split('@')[0], email, role: 'student' };
     setToken(token);
     saveUser(user);
     return { token, user };
@@ -106,21 +94,14 @@ export async function api(path, { method = 'GET', body = null } = {}) {
     const { email, password } = body || {};
     if (!email || !password) throw new Error('Email and password are required');
     const isAdmin = email.toLowerCase().includes('admin');
-    if (auth && !firebaseConfig.apiKey.startsWith('PASTE_')) {
-      const cred = await signInWithEmailAndPassword(auth, email, password);
-      const token = await cred.user.getIdToken();
-      const user = {
-        id: cred.user.uid,
-        name: cred.user.displayName || email.split('@')[0],
-        email,
-        role: isAdmin ? 'admin' : 'student'
-      };
-      setToken(token);
-      saveUser(user);
-      return { token, user };
-    }
-    const user = { id: isAdmin ? 1 : 2, name: email.split('@')[0], email, role: isAdmin ? 'admin' : 'student' };
-    const token = 'local_' + btoa(email);
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    const token = await cred.user.getIdToken();
+    const user = {
+      id: cred.user.uid,
+      name: cred.user.displayName || email.split('@')[0],
+      email,
+      role: isAdmin ? 'admin' : 'student'
+    };
     setToken(token);
     saveUser(user);
     return { token, user };
@@ -128,7 +109,7 @@ export async function api(path, { method = 'GET', body = null } = {}) {
 
   // --- AUTH: LOGOUT ---
   if (cleanPath.includes('/logout')) {
-    if (auth) try { await signOut(auth); } catch { /* ignore */ }
+    try { await signOut(auth); } catch { /* ignore */ }
     setToken('');
     saveUser(null);
     return { ok: true };
